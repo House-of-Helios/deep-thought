@@ -40,7 +40,9 @@ export const PROJECTS_ROOT = stripSlash(
 	resolve(env("DT_PROJECTS_ROOT", "CLAUDE_PLUGIN_OPTION_PROJECTS_PATH") ?? cfg.projects_root ?? dirname(VAULT_ROOT)),
 );
 
-export const L1_MEMORY_ROOT = env("DT_L1_MEMORY_ROOT") ?? cfg.l1_memory_root ?? join(homedir(), ".claude", "projects");
+export const CLAUDE_HOME = env("CLAUDE_CONFIG_DIR") ?? join(homedir(), ".claude");
+
+export const L1_MEMORY_ROOT = env("DT_L1_MEMORY_ROOT") ?? cfg.l1_memory_root ?? join(CLAUDE_HOME, "projects");
 
 export const PROJECT_MAP: Record<string, string> = cfg.project_map ?? {};
 

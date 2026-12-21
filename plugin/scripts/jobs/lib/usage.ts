@@ -1,8 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
-import { VAULT_ROOT } from "../../lib/config.ts";
+import { CLAUDE_HOME, VAULT_ROOT } from "../../lib/config.ts";
 import { claudeBin } from "./claude.ts";
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -30,7 +29,7 @@ export function parseUsage(text: string, now = new Date()): { pct: number; since
 }
 
 function sessionTokens(since: Date): number {
-	const root = join(homedir(), ".claude", "projects");
+	const root = join(CLAUDE_HOME, "projects");
 	if (!existsSync(root)) return 0;
 	const seen = new Set<string>();
 	let sum = 0;
