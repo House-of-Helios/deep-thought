@@ -1,0 +1,12 @@
+{
+  "name": "deep-thought",
+  "owner": { "name": "House of Helios", "url": "https://househelios.xyz" },
+  "metadata": { "description": "Deep Thought: a memory for Claude Code that grows while you work." },
+  "plugins": [
+    {
+      "name": "deep-thought",
+      "source": "./plugin",
+      "description": "A memory for Claude Code that grows while you work: capture lessons as you go, recall them before you build, and let a healer shape them into a linked Obsidian vault."
+    }
+  ]
+}

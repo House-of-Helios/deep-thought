@@ -1,0 +1,11 @@
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/cache
+.smart-env/
+.dt-state.lock
+_Claude/.jobs.lock*
+_Claude/jobs.log
+_Claude/spend.json*
+_Claude/enrich-held.json*
+_Claude/scratch/
+_Claude/calls/

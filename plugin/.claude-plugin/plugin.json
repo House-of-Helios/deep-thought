@@ -1,0 +1,49 @@
+{
+  "name": "deep-thought",
+  "displayName": "Deep Thought",
+  "version": "0.1.0",
+  "description": "A memory for Claude Code that grows while you work: capture lessons as you go, recall them before you build, and let a healer shape them into a linked Obsidian vault.",
+  "author": {
+    "name": "House of Helios",
+    "url": "https://househelios.xyz"
+  },
+  "homepage": "https://househelios.xyz/docs/deep-thought/",
+  "repository": "https://github.com/House-of-Helios/deep-thought",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "memory",
+    "obsidian",
+    "knowledge-graph",
+    "second-brain",
+    "zettelkasten",
+    "session-journal"
+  ],
+  "userConfig": {
+    "vault_path": {
+      "type": "directory",
+      "title": "Vault folder",
+      "description": "The folder that holds your Deep Thought vault. The setup skill makes it if it does not exist yet.",
+      "required": true
+    },
+    "projects_path": {
+      "type": "directory",
+      "title": "Projects folder",
+      "description": "The folder that holds your projects, one subfolder each. Deep Thought speaks up only in sessions under it. Empty means the folder that holds the vault.",
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "search": {
+      "command": "node",
+      "args": [
+        "--experimental-strip-types",
+        "--no-warnings",
+        "${CLAUDE_PLUGIN_ROOT}/search/launch.mjs"
+      ],
+      "env": {
+        "SMART_VAULT_PATH": "${user_config.vault_path}"
+      }
+    }
+  },
+  "icon": ".claude-plugin/icon.png"
+}

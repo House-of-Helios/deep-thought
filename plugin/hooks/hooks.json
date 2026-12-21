@@ -1,0 +1,31 @@
+{
+  "description": "Deep Thought: recall and the capture call at session start; the shape check after a note is written.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["--experimental-strip-types", "--no-warnings", "${CLAUDE_PLUGIN_ROOT}/scripts/session-start.ts"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["--experimental-strip-types", "--no-warnings", "${CLAUDE_PLUGIN_ROOT}/scripts/validate-write.ts"],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

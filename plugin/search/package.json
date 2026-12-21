@@ -1,0 +1,27 @@
+{
+  "name": "smart-connections-mcp",
+  "version": "1.0.0",
+  "description": "Deep Thought's smart-connections MCP server: semantic search over the vault, with its own headless index",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "node --experimental-strip-types --no-warnings src/index.ts",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\""
+  },
+  "keywords": [
+    "mcp",
+    "obsidian",
+    "smart-connections",
+    "semantic-search",
+    "embeddings"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}
